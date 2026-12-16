@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Итоги 2026: Рифкат и Руфина</title>
+<meta name="claude:search" content="Итоги года переписки двоих людей в виде листаемых карточек-историй, как годовые итоги в музыкальных и видеосервисах. Яркие полноэкранные карточки с крупными цифрами, цитатами из чата, викториной, графиком по часам и живым обратным отсчётом. Листается касанием, свайпом или стрелками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9df,#0b0b10);--ink:light-dark(#1b1a17,#f3efe8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow:hidden;display:grid;place-items:center;-webkit-tap-highlight-color:transparent}
+#stage{position:relative;width:min(100vw,calc(100dvh * 0.56),470px);height:min(100dvh,840px);border-radius:clamp(0px,calc((100vw - 470px)*9),26px);overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.55);user-select:none;touch-action:pan-y}
+.card{position:absolute;inset:0;padding:64px 26px 30px;display:flex;flex-direction:column;gap:14px;background:var(--c);color:var(--t);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;overflow:hidden}
+.card.on{opacity:1;visibility:visible}
+.card>*{position:relative;z-index:1}
+h1,h2,.num{font-family:Unbounded,Manrope,sans-serif;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,10vw,46px)}
+h2{font-size:clamp(27px,7.6vw,36px)}
+.num{font-size:clamp(52px,17vw,84px)}
+.kick{font-weight:800;font-size:15px;opacity:.8;margin:0}
+p{margin:0;font-size:16.5px;max-width:34ch}
+.small{font-size:14px;opacity:.8}
+.grow{flex:1}
+.on .rise{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.on .rise:nth-child(2){animation-delay:.08s}.on .rise:nth-child(3){animation-delay:.16s}.on .rise:nth-child(4){animation-delay:.24s}.on .rise:nth-child(5){animation-delay:.32s}.on .rise:nth-child(6){animation-delay:.4s}.on .rise:nth-child(7){animation-delay:.48s}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+#bars{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:4px;z-index:5}
+#bars i{flex:1;height:3.5px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden;mix-blend-mode:normal}
+#bars i b{display:block;height:100%;width:0;background:#fff}
+#bars.dark i{background:rgba(0,0,0,.2)}#bars.dark i b{background:#1b1a17}
+#top{position:absolute;top:24px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;z-index:5;font-weight:800;font-size:13px}
+#top button{background:none;border:0;color:inherit;font:inherit;width:44px;height:44px;cursor:pointer;display:grid;place-items:center;border-radius:50%}
+#top button:focus-visible,.btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.nav{position:absolute;top:70px;bottom:0;width:34%;z-index:3;border:0;background:none;cursor:pointer}
+#prev{left:0}#next{right:0;width:66%}
+.btn{position:relative;z-index:6;font:800 16px Manrope,sans-serif;border:0;border-radius:999px;padding:12px 20px;min-height:44px;cursor:pointer;background:var(--t);color:var(--c)}
+.btn.ghost{background:none;color:var(--t);box-shadow:inset 0 0 0 2px var(--t)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* chat bubbles */
+.chat{display:flex;flex-direction:column;gap:8px}
+.bub{max-width:84%;padding:10px 14px 8px;border-radius:20px;font-size:15.5px;line-height:1.35;background:rgba(255,255,255,.92);color:#1b1a17;box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
+.bub small{display:block;text-align:right;font-size:11.5px;opacity:.55;margin-top:2px}
+.bub.r{align-self:flex-end;background:#1b1a17;color:#fff;border-bottom-right-radius:6px}
+.bub.f{border-bottom-left-radius:6px}
+.who{font-weight:800;font-size:12.5px;opacity:.6;display:block}
+/* bars */
+.hb{display:grid;gap:12px}
+.hb div{display:grid;gap:4px}
+.hb span{display:flex;justify-content:space-between;font-weight:800}
+.hb em{display:block;height:44px;border-radius:12px;background:var(--t);transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1) .25s;font-style:normal}
+.hb em.alt{opacity:.45}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stats div{background:rgba(0,0,0,.14);border-radius:18px;padding:12px 14px}
+.stats b{display:block;font:800 clamp(24px,7vw,32px)/1.1 Unbounded,sans-serif}
+.stats span{font-size:13.5px;font-weight:700;opacity:.85}
+.light .stats div{background:rgba(255,255,255,.55)}
+/* hour chart */
+.hours{display:flex;align-items:flex-end;gap:2px;height:150px}
+.hours i{flex:1;background:rgba(255,255,255,.3);border-radius:4px 4px 1px 1px;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.hours i.hi{background:#ffd23f}
+.hlab{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;opacity:.7;margin-top:4px}
+/* emoji */
+.face{font-size:clamp(110px,36vw,170px);line-height:1;text-align:center;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.face svg{width:1em;height:1em;display:inline-block}
+.fly{position:absolute;z-index:4;pointer-events:none;font-size:40px;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;animation:fly 1.6s ease-out forwards}
+.fly svg{width:1em;height:1em}
+@keyframes fly{to{transform:translate(var(--dx),-340px) rotate(var(--r));opacity:0}}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:9px;border-left:3px solid rgba(255,255,255,.3);padding-left:16px}
+.tl li{position:relative;font-size:15.5px;line-height:1.3}
+.tl li::before{content:"";position:absolute;left:-23.5px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--t)}
+.tl b{font-family:Unbounded,sans-serif;font-weight:600;font-size:13px;display:block;opacity:.75}
+.tl li.hot::before{background:#ff5a36}
+/* mini day chart */
+.days{display:flex;align-items:flex-end;gap:3px;height:120px}
+.days i{flex:1;background:var(--t);border-radius:3px;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.8,.2,1);opacity:.35}
+.days i.ist{opacity:1;background:#ff5a36}
+.award{display:grid;gap:9px}
+.award div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;align-items:baseline;border-top:2px solid currentColor;padding-top:8px}
+.award b{font-weight:800;font-size:13px;grid-column:1/-1;opacity:.65}
+.award span{grid-column:1/-1;font-size:15.5px;line-height:1.3}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:center}
+.cd div{background:rgba(0,0,0,.12);border-radius:16px;padding:12px 4px}
+.cd b{display:block;font:800 clamp(26px,8vw,38px)/1 Unbounded,sans-serif}
+.cd span{font-size:13px;font-weight:700}
+.quizres{display:none}
+.answered .quizres{display:block}
+.answered .row{display:none}
+.card>.row,.card>.quizres{z-index:6}
+svg.art{position:absolute;z-index:0;pointer-events:none}
+#hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:13px;font-weight:700;opacity:.65;z-index:4;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stage" aria-roledescription="карусель историй">
+  <div id="bars"></div>
+  <div id="top"><span id="cnt">1 / 19</span><button id="pause" aria-label="Пауза">❚❚</button></div>
+
+  <!-- 0 intro -->
+  <section class="card" style="--c:#101a3a;--t:#fff">
+    <svg class="art" viewBox="0 0 400 700" preserveAspectRatio="xMidYMax slice" style="inset:0;width:100%;height:100%">
+      <defs><linearGradient id="beam" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ffe14a" stop-opacity=".85"/><stop offset="1" stop-color="#ffe14a" stop-opacity="0"/></linearGradient></defs>
+      <polygon points="182,560 218,560 400,40 0,40" fill="url(#beam)" opacity=".55"/>
+      <rect x="176" y="556" width="48" height="110" rx="10" fill="#2a2f45"/>
+      <rect x="170" y="540" width="60" height="30" rx="8" fill="#ffe14a"/>
+      <rect x="176" y="600" width="48" height="10" fill="#3b4160"/>
+      <circle cx="80" cy="140" r="3" fill="#fff"/><circle cx="320" cy="210" r="2.5" fill="#fff"/><circle cx="260" cy="90" r="2" fill="#fff"/><circle cx="120" cy="300" r="2" fill="#fff"/><circle cx="350" cy="380" r="3" fill="#ffe14a"/><circle cx="50" cy="420" r="2.5" fill="#ffe14a"/>
+    </svg>
+    <p class="kick rise">Итоги года · 2026</p>
+    <h1 class="rise">Рифкат<br>и Руфина</h1>
+    <p class="rise">313 дней, 96 766 сообщений и один фонарик.</p>
+    <div class="grow"></div>
+    <p class="small rise">Нажми справа, чтобы листать →</p>
+  </section>
+
+  <!-- 1 flashlight -->
+  <section class="card" style="--c:#ff5a36;--t:#1d0d08">
+    <p class="kick rise">7 февраля, 22:30</p>
+    <h2 class="rise">Всё началось с фонарика</h2>
+    <div class="chat rise">
+      <div class="bub r">Я вам фонариком светил, а вы мне своей красотой)<small>22:30</small></div>
+      <div class="bub f">Ой, ну вы меня смущаете!!!<small>22:30</small></div>
+      <div class="bub r">Сори, что так врываюсь в лс)<small>22:30</small></div>
+      <div class="bub f">Зато круто звучит жена татарка врач 😎😎😎<small>22:49</small></div>
+    </div>
+    <div class="grow"></div>
+    <p class="rise">После татарской дискотеки. Через 19 минут после первого сообщения вы уже обсуждали свадьбу.</p>
+  </section>
+
+  <!-- 2 red jacket -->
+  <section class="card" style="--c:#c8102e;--t:#fff">
+    <svg class="art" viewBox="0 0 200 200" style="right:-30px;bottom:-20px;width:62%;opacity:.95">
+      <circle cx="100" cy="100" r="78" fill="#fff"/><circle cx="100" cy="100" r="64" fill="#c8102e"/>
+      <text x="100" y="128" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="78" fill="#fff">М</text>
+    </svg>
+    <p class="kick rise">15 февраля · Петроградская</p>
+    <h2 class="rise">Первая встреча</h2>
+    <div class="chat rise">
+      <div class="bub f">Я в красной куртке<small>19:20</small></div>
+      <div class="bub r">Я жду у выхода на улице<small>19:25</small></div>
+      <div class="bub f">Уже?! Блин. Прости<small>19:26</small></div>
+      <div class="bub r">Да не парься, я рано приехал<small>19:27</small></div>
+    </div>
+    <div class="grow"></div>
+    <p class="rise" style="max-width:24ch">В тот день — 579 сообщений. Хотя вы виделись вживую.</p>
+  </section>
+
+  <!-- 3 total -->
+  <section class="card light" style="--c:#ffe14a;--t:#1c1a10">
+    <p class="kick rise">За год вы отправили</p>
+    <div class="num rise" data-count="96766">0</div>
+    <h2 class="rise">сообщений</h2>
+    <p class="rise">Это одно сообщение каждые 4 минуты 39 секунд. Весь год. Ночью тоже.</p>
+    <div class="grow"></div>
+    <div class="stats rise">
+      <div><b>305</b><span>дней из 313 вы писали друг другу</span></div>
+      <div><b>8</b><span>дней тишины за весь год</span></div>
+      <div><b>317 тыс.</b><span>слов</span></div>
+      <div><b>9 сек</b><span>медианное время ответа</span></div>
+    </div>
+  </section>
+
+  <!-- 4 who more -->
+  <section class="card" style="--c:#2b3cff;--t:#fff">
+    <p class="kick rise">Кто пишет больше</p>
+    <h2 class="rise">Рифкат — болтун года</h2>
+    <div class="hb rise">
+      <div><span>Рифкат <i style="font-style:normal">54 864</i></span><em data-w="100"></em></div>
+      <div><span>Руфина <i style="font-style:normal">41 902</i></span><em class="alt" data-w="76"></em></div>
+    </div>
+    <div class="grow"></div>
+    <div class="stats rise">
+      <div><b>191 тыс.</b><span>слов у Рифката</span></div>
+      <div><b>126 тыс.</b><span>слов у Руфины</span></div>
+    </div>
+    <p class="rise">Рифкат пишет больше и длиннее. Руфина — короче, зато эмодзи у неё в разы больше.</p>
+  </section>
+
+  <!-- 5 quiz -->
+  <section class="card light quiz" style="--c:#ff8fc7;--t:#2a0c1c">
+    <p class="kick rise">Викторина</p>
+    <h2 class="rise">Кто 34 раза за год написал «Спишь?»</h2>
+    <div class="grow"></div>
+    <div class="row rise"><button class="btn" data-a="r">Рифкат</button><button class="btn" data-a="f">Руфина</button></div>
+    <div class="quizres">
+      <p class="kick" id="qv"></p>
+      <div class="num">Руфина</div>
+      <p style="margin-top:10px">Рифкат спросил это всего 2 раза. Ещё 220 сообщений Руфины заканчиваются на «?!». Это не вопрос, это требование ответить.</p>
+    </div>
+  </section>
+
+  <!-- 6 emoji -->
+  <section class="card light" style="--c:#ff9a1f;--t:#231202">
+    <p class="kick rise">Эмодзи года</p>
+    <div class="face rise" id="face">🫪</div>
+    <div class="num rise" data-count="11974" style="text-align:center">0</div>
+    <p class="rise" style="text-align:center;max-width:none">раз за год</p>
+    <p class="rise">Прилетел 20 мая в 09:54 с обновлением айфона: «Смотри пхпххп». Через два дня Руфина отправила сообщение из 2 048 таких лиц. Потом ещё одно.</p>
+    <div class="grow"></div>
+    <div class="row rise" style="justify-content:space-between;align-items:center">
+      <span class="small" style="opacity:1"><b>Руфина 9 181</b> · Рифкат 2 793</span>
+      <button class="btn" id="more">+1 🫪</button>
+    </div>
+  </section>
+
+  <!-- 7 night -->
+  <section class="card" style="--c:#0d1433;--t:#fff">
+    <svg class="art" viewBox="0 0 100 100" style="right:22px;top:66px;width:70px"><circle cx="50" cy="50" r="40" fill="#ffd23f"/><circle cx="68" cy="38" r="36" fill="#0d1433"/></svg>
+    <p class="kick rise">Ваш прайм-тайм</p>
+    <h2 class="rise">Час ночи</h2>
+    <p class="rise">42% всех сообщений — с полуночи до пяти утра. В 7 утра за весь год — 30 сообщений. Утро для вас — миф.</p>
+    <div class="grow"></div>
+    <div class="rise"><div class="hours" id="hours"></div><div class="hlab"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div></div>
+    <p class="small rise">Сообщений по часам суток</p>
+  </section>
+
+  <!-- 8 calls -->
+  <section class="card" style="--c:#00897b;--t:#fff">
+    <p class="kick rise">Звонки</p>
+    <div class="num rise" data-count="795">0</div>
+    <h2 class="rise">звонков<br>и 96 часов в трубке</h2>
+    <div class="stats rise">
+      <div><b>2 ч 8 мин</b><span>самый долгий: 12 мая, начался в 4:59 утра</span></div>
+      <div><b>586 : 209</b><span>Рифкат набирал почти втрое чаще</span></div>
+    </div>
+    <div class="grow"></div>
+    <p class="rise">178 раз Рифкат сбросил вызов, не дождавшись ответа. Терпение — тоже навык, его можно развить.</p>
+  </section>
+
+  <!-- 9 words -->
+  <section class="card light" style="--c:#fff;--t:#1b1a17">
+    <p class="kick rise">Слова года</p>
+    <div class="stats rise">
+      <div style="background:#ffe14a"><b>«ваще»</b><span>Рифкат, 509 раз</span></div>
+      <div style="background:#ff8fc7"><b>«скок»</b><span>Руфина, 218 раз</span></div>
+    </div>
+    <p class="rise">Общие: «ладно», «давай», «норм». На этих трёх словах держится любой план.</p>
+    <div class="rise" style="background:#1b1a17;color:#fff;border-radius:22px;padding:16px 18px">
+      <p class="small" style="opacity:.7">Главное слово года</p>
+      <div class="num" style="font-size:clamp(36px,11vw,52px)">п*здец</div>
+      <p class="small" style="opacity:.85;margin-top:6px">1 032 раза. В открытку не помещается.</p>
+    </div>
+    <div class="grow"></div>
+    <div class="hb rise">
+      <div><span>«Да» отдельным сообщением <i style="font-style:normal">1 941</i></span><em data-w="100" style="height:30px"></em></div>
+      <div><span>«Нет» отдельным сообщением <i style="font-style:normal">1 014</i></span><em class="alt" data-w="52" style="height:30px"></em></div>
+    </div>
+  </section>
+
+  <!-- 10 laughter -->
+  <section class="card light" style="--c:#ff8fc7;--t:#2a0c1c">
+    <p class="kick rise">Смех</p>
+    <div class="num rise" data-count="3233">0</div>
+    <h2 class="rise">сообщений с «ахах»</h2>
+    <p class="rise">Фирменный смех Рифката — «апхпахпа». Больше тысячи раз, и каждый раз с новым набором букв.</p>
+    <div class="grow"></div>
+    <div class="chat rise">
+      <div class="bub r">Ты вип татарка<small>30 июля</small></div>
+      <div class="bub f">А я вип татарка. Я буду ловить букет<small>30 июля</small></div>
+      <div class="bub r">Ну такая. Провокационная. 2% харама<small>24 августа</small></div>
+    </div>
+  </section>
+
+  <!-- 11 reactions -->
+  <section class="card light" style="--c:#ffe14a;--t:#1c1a10">
+    <p class="kick rise">Реакции</p>
+    <div class="face rise" style="font-size:clamp(90px,28vw,130px)">👋</div>
+    <h2 class="rise" style="text-align:center">1 109 раз</h2>
+    <p class="rise" style="text-align:center;max-width:none">Главная реакция года. У обоих.</p>
+    <div class="grow"></div>
+    <div class="stats rise">
+      <div><b>🍌 437</b><span>Банан. Объяснений не будет.</span></div>
+      <div><b>❤ 124</b><span>Сердечек. Банан победил.</span></div>
+    </div>
+  </section>
+
+  <!-- 12 media -->
+  <section class="card" style="--c:#2b3cff;--t:#fff">
+    <p class="kick rise">Фото, кружочки, голосовые</p>
+    <h2 class="rise">Чат, который весит 1,9 ГБ</h2>
+    <div class="stats rise">
+      <div><b data-count="3507">0</b><span>фото</span></div>
+      <div><b data-count="387">0</b><span>кружочков</span></div>
+      <div><b data-count="332">0</b><span>голосовых</span></div>
+      <div><b data-count="835">0</b><span>стикеров</span></div>
+    </div>
+    <div class="grow"></div>
+    <p class="rise">Голосовые: Руфина 216, Рифкат 116. Стикеры: 660 против 175. Канал «Руфина кринж» пересылали в чат 55 раз — Руфина сама 31 раз.</p>
+  </section>
+
+  <!-- 13 love -->
+  <section class="card" style="--c:#c8102e;--t:#fff">
+    <svg class="art" viewBox="0 0 100 90" style="right:-40px;bottom:-30px;width:80%;opacity:.18"><path d="M50 86C18 62 2 44 2 26 2 12 13 2 26 2c10 0 18 6 24 14C56 8 64 2 74 2c13 0 24 10 24 24 0 18-16 36-48 60z" fill="#fff"/></svg>
+    <p class="kick rise">21 июля, 20:43</p>
+    <h2 class="rise">Главное сообщение года</h2>
+    <div class="chat rise">
+      <div class="bub f">Я тебя люблю<small>20:43</small></div>
+      <div class="bub r">И я тебя люблю!!!<small>20:44</small></div>
+      <div class="bub r">❤️❤️❤️❤️❤️❤️<small>20:44</small></div>
+      <div class="bub r">Мы со всем справимся!!!!<small>20:44</small></div>
+    </div>
+    <div class="grow"></div>
+    <p class="rise">День, когда было много слёз. Руфина сказала первой. Ответ пришёл через минуту. С того дня — 73 сообщения со словом «люблю».</p>
+  </section>
+
+  <!-- 13b soulmate -->
+  <section class="card light" style="--c:#ff8fc7;--t:#2a0c1c">
+    <p class="kick rise">27 июля, 23:58 · тест на родственную душу</p>
+    <h2 class="rise">Что вы написали друг о друге</h2>
+    <div class="chat rise">
+      <div class="bub r"><span class="who">Рифкат о Руфине</span>Она очень добрая, красивая, супер весёлая и прикольная. С ней точно не соскучишься!❤️</div>
+      <div class="bub f"><span class="who">Руфина о Рифкате</span>Он очень милый, всегда придёт на помощь, снисходительный, добрый и смешной</div>
+    </div>
+    <div class="grow"></div>
+    <p class="kick rise">А на вопрос, по чему будете скучать:</p>
+    <p class="rise"><b>Руфина:</b> засыпали обнявшись, ощущение стопроцентного понимания и поддержки, шутки.<br><b>Рифкат:</b> улыбка, шутки, взгляд, безумные и милые объятия, болтовня перед сном.</p>
+  </section>
+
+  <!-- 14 timeline -->
+  <section class="card" style="--c:#101a3a;--t:#fff">
+    <p class="kick rise">Год по датам</p>
+    <h2 class="rise">Что было</h2>
+    <ul class="tl rise">
+      <li><b>7 февраля</b>Фонарик, дискотека, «жена татарка врач»</li>
+      <li><b>15 февраля</b>Красная куртка на Петроградской</li>
+      <li><b>20 мая</b>Прилетел 🫪 и остался навсегда</li>
+      <li class="hot"><b>21 июля</b>«Я тебя люблю»</li>
+      <li><b>3 августа</b>Рекорд: 1 384 сообщения за один день</li>
+      <li><b>10 августа</b>День рождения Руфины ‼️‼️‼️</li>
+      <li><b>4 ноября</b>Стамбул</li>
+      <li class="hot"><b>30 декабря</b>Следующий обратный отсчёт</li>
+    </ul>
+  </section>
+
+  <!-- 15 istanbul -->
+  <section class="card light" style="--c:#4fd1e8;--t:#062a33">
+    <p class="kick rise">Стамбул</p>
+    <h2 class="rise">101 упоминание в чате</h2>
+    <p class="rise">А с 5 по 9 ноября в чате было от 5 до 14 сообщений в день. Лучшая статистика года — когда её почти нет.</p>
+    <div class="grow"></div>
+    <div class="rise"><div class="days" id="days"></div><div class="hlab"><span>29 окт</span><span>Стамбул</span><span>15 ноя</span></div></div>
+    <p class="small rise">Сообщений в день</p>
+  </section>
+
+  <!-- 16 awards -->
+  <section class="card light" style="--c:#fff;--t:#1b1a17">
+    <p class="kick rise">Номинации года</p>
+    <div class="award rise">
+      <div><b>Писатель года</b><span>Рифкат: плейлист на 8 187 знаков, 19 сентября</span></div>
+      <div><b>Хранительница дат</b><span>Руфина закрепила 13 сообщений: от «10 августа‼️» до «ВКЛЮЧИ ДРЕВНЕЕГИПЕТСКУЮ МУЗЫКУ ДЛЯ КОШЕК»</span></div>
+      <div><b>Дизайнеры чата</b><span>Фон и тему чата меняли 12 раз</span></div>
+      <div><b>Щедрость года</b><span>100 Telegram Stars. Целых $2,29</span></div>
+      <div><b>Самая долгая тишина</b><span>51 час, с 29 июня по 2 июля</span></div>
+    </div>
+  </section>
+
+  <!-- 17 final -->
+  <section class="card light" style="--c:#ffe14a;--t:#1c1a10">
+    <p class="kick rise">И это ещё не всё</p>
+    <h2 class="rise">До 30 декабря, 14:00 осталось</h2>
+    <div class="cd rise" id="cd">
+      <div><b id="cdd">0</b><span>дней</span></div><div><b id="cdh">0</b><span>часов</span></div><div><b id="cdm">0</b><span>минут</span></div><div><b id="cds">0</b><span>секунд</span></div>
+    </div>
+    <p class="rise">Руфина уже посчитала это 13 декабря. Ждём вместе.</p>
+    <div class="grow"></div>
+    <p class="rise" style="font-family:Unbounded,sans-serif;font-weight:800;font-size:22px;line-height:1.2">Спасибо за этот год.<br>Апхпахпа 🫪</p>
+    <div class="row rise"><button class="btn" id="again">Сначала</button></div>
+  </section>
+
+  <button class="nav" id="prev" aria-label="Назад"></button>
+  <button class="nav" id="next" aria-label="Дальше"></button>
+  <div id="hint"></div>
+</div>
+
+<script>
+{
+const cards=[...document.querySelectorAll('.card')];
+const N=cards.length, DUR=11000, EMO=cards.indexOf(document.getElementById('face').closest('.card'));
+const bars=document.getElementById('bars');
+bars.innerHTML=cards.map(()=>'<i><b></b></i>').join('');
+const fills=[...bars.querySelectorAll('b')];
+const cnt=document.getElementById('cnt'), pauseBtn=document.getElementById('pause');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur=0, t0=0, elapsed=0, paused=false, hold=false, raf;
+
+// 🫪 support check
+let faceHTML='🫪';
+try{
+  const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');
+  x.font='28px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';x.textBaseline='top';x.fillText('\u{1FAEA}',0,0);
+  const d=x.getImageData(0,0,32,32).data;let col=false;
+  for(let i=0;i<d.length;i+=4){if(d[i+3]>50&&(Math.abs(d[i]-d[i+1])>40||Math.abs(d[i+1]-d[i+2])>40)){col=true;break}}
+  if(!col){
+    faceHTML='<svg viewBox="0 0 100 100" aria-label="🫪"><path d="M50 6C78 4 96 24 94 50c3 26-20 46-44 44C24 97 4 76 6 50 3 24 22 8 50 6z" fill="#ffcc33"/><path d="M50 6C78 4 96 24 94 50c3 26-20 46-44 44" fill="none" stroke="#f0a800" stroke-width="4"/><ellipse cx="33" cy="40" rx="7" ry="10" fill="#4a2a00" transform="rotate(-12 33 40)"/><ellipse cx="68" cy="44" rx="6" ry="8" fill="#4a2a00" transform="rotate(15 68 44)"/><path d="M28 70c8-8 14 6 22-2s14 6 22-4" fill="none" stroke="#4a2a00" stroke-width="5" stroke-linecap="round"/></svg>';
+    document.getElementById('face').innerHTML=faceHTML;
+  }
+}catch(e){}
+
+const fmt=n=>n.toLocaleString('ru-RU');
+function countUp(card){
+  card.querySelectorAll('[data-count]').forEach(el=>{
+    const to=+el.dataset.count;
+    if(reduce){el.textContent=fmt(to);return}
+    const s=performance.now();
+    const step=now=>{const k=Math.min(1,(now-s)/1300);el.textContent=fmt(Math.round(to*(1-(1-k)**3)));if(k<1&&card.classList.contains('on'))requestAnimationFrame(step);else el.textContent=fmt(to)};
+    requestAnimationFrame(step);
+  });
+  card.querySelectorAll('.hb em').forEach(e=>{e.style.width=e.dataset.w+'%';e.style.transform='scaleX(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transform='scaleX(1)'))});
+  card.querySelectorAll('.hours i,.days i').forEach(e=>{e.style.height=e.dataset.h+'%';e.style.transform='scaleY(0)';requestAnimationFrame(()=>requestAnimationFrame(()=>e.style.transform='scaleY(1)'))});
+}
+
+const hours=[7988,10862,10250,7140,4295,1003,86,30,68,113,676,1234,2314,3437,4768,4742,4959,4836,3823,3937,4317,4111,5132,6645];
+const hm=Math.max(...hours);
+document.getElementById('hours').innerHTML=hours.map((v,i)=>`<i class="${i===1?'hi':''}" data-h="${Math.max(1.5,v/hm*100)}" title="${i}:00 — ${fmt(v)}"></i>`).join('');
+const days=[214,280,297,302,231,230,126,6,14,0,10,5,66,76,137,59,72,2];
+const dm=Math.max(...days);
+document.getElementById('days').innerHTML=days.map((v,i)=>`<i class="${i>=7&&i<=11?'ist':''}" data-h="${Math.max(2,v/dm*100)}" title="${fmt(v)}"></i>`).join('');
+
+function lightBg(card){return card.classList.contains('light')}
+function show(i){
+  i=Math.max(0,Math.min(N-1,i));
+  cards[cur].classList.remove('on');
+  cur=i; elapsed=0; t0=performance.now();
+  const c=cards[cur]; c.classList.add('on');
+  // restart rise animations
+  c.querySelectorAll('.rise').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation=''});
+  fills.forEach((f,k)=>f.style.width=k<cur?'100%':'0');
+  const dark=lightBg(c);
+  bars.classList.toggle('dark',dark);
+  document.getElementById('top').style.color=dark?'#1b1a17':'#fff';
+  cnt.textContent=(cur+1)+' / '+N;
+  countUp(c);
+  if(c.classList.contains('quiz')&&!c.classList.contains('answered'))setPaused(true,true);
+  else if(autoPausedByQuiz){setPaused(prevPaused)}
+}
+let autoPausedByQuiz=false;
+let prevPaused=false;
+function setPaused(p,quiz){if(quiz&&!autoPausedByQuiz)prevPaused=paused;paused=p;autoPausedByQuiz=!!quiz&&p;pauseBtn.textContent=p?'▶':'❚❚';pauseBtn.setAttribute('aria-label',p?'Продолжить':'Пауза');if(!p)t0=performance.now()-elapsed}
+function tick(now){
+  if(!paused&&!hold){
+    elapsed=now-t0;
+    const k=Math.min(1,elapsed/DUR);
+    fills[cur].style.width=(k*100)+'%';
+    if(k>=1){ if(cur<N-1)show(cur+1); else {setPaused(true)} }
+  } else { t0=now-elapsed }
+  raf=requestAnimationFrame(tick);
+}
+
+document.getElementById('next').addEventListener('click',()=>show(cur+1));
+document.getElementById('prev').addEventListener('click',()=>show(cur-1));
+pauseBtn.addEventListener('click',()=>setPaused(!paused));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'){show(cur+1)} else if(e.key==='ArrowLeft'){show(cur-1)} else if(e.key===' '){e.preventDefault();setPaused(!paused)}
+});
+// hold to pause (pointer), swipe
+const stage=document.getElementById('stage');
+let sx=null,sy=null,ht;
+stage.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;ht=setTimeout(()=>hold=true,220)});
+stage.addEventListener('pointerup',e=>{clearTimeout(ht);const wasHold=hold;hold=false;
+  if(sx!==null){const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();show(cur+(dx<0?1:-1))}}
+  sx=null;if(wasHold){stage.dataset.held='1';setTimeout(()=>delete stage.dataset.held,50)}});
+stage.addEventListener('pointercancel',()=>{clearTimeout(ht);hold=false;sx=null});
+stage.addEventListener('click',e=>{if(stage.dataset.held&&e.target.classList.contains('nav')){e.stopPropagation()}},true);
+
+// quiz
+document.querySelectorAll('.quiz [data-a]').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();const q=b.closest('.quiz');
+  document.getElementById('qv').textContent=b.dataset.a==='f'?'Правильно!':'Мимо. Правильный ответ:';
+  q.classList.add('answered');countUp(q);setPaused(prevPaused);
+}));
+// emoji spam
+let extra=0;const moreBtn=document.getElementById('more');
+moreBtn.addEventListener('click',e=>{
+  e.stopPropagation();extra++;
+  const n=cards[EMO].querySelector('[data-count]');n.textContent=fmt(11974+extra);
+  setPaused(true);
+  for(let k=0;k<(reduce?1:5);k++){
+    const f=document.createElement('span');f.className='fly';f.innerHTML=faceHTML;
+    f.style.left=(30+Math.random()*60)+'%';f.style.bottom='70px';
+    f.style.setProperty('--dx',(Math.random()*160-80)+'px');f.style.setProperty('--r',(Math.random()*80-40)+'deg');
+    f.style.animationDelay=(k*0.07)+'s';
+    cards[EMO].appendChild(f);setTimeout(()=>f.remove(),1900);
+  }
+});
+document.getElementById('again').addEventListener('click',e=>{e.stopPropagation();document.querySelector('.quiz').classList.remove('answered');setPaused(false);show(0)});
+
+// countdown
+const target=new Date(2026,11,30,14,0,0);
+const pad=n=>String(n).padStart(2,'0');
+function cd(){
+  let s=Math.max(0,Math.floor((target-new Date())/1000));
+  const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600);s%=3600;const m=Math.floor(s/60);s%=60;
+  document.getElementById('cdd').textContent=d;document.getElementById('cdh').textContent=pad(h);
+  document.getElementById('cdm').textContent=pad(m);document.getElementById('cds').textContent=pad(s);
+}
+cd();setInterval(cd,1000);
+
+show(0);raf=requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
